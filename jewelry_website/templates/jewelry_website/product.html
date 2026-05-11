@@ -1,0 +1,312 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="breadcrumbs">
+    <a href="{% url 'home' %}">Главная</a>
+    <span>→</span>
+    <a href="{% url 'products' %}">Каталог</a>
+    <span>→</span>
+    <span>{{ product.title }}</span>
+</div>
+
+<section class="product-detail">
+    <div class="container">
+        <div class="product-gallery">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.title }}" class="product-main-image">
+            {% else %}
+                <img src="{% static 'jewelry_website/images/no-image.png' %}" alt="Нет изображения" class="product-main-image">
+            {% endif %}
+        </div>
+
+        <div class="product-info">
+            <h1 class="product-title">{{ product.title }}</h1>
+            <div class="product-price">{{ product.price }} ₽</div>
+
+            <div class="product-meta">
+                <p><strong>Артикул:</strong> {{ product.slug|upper|slice:":8" }}</p>
+                <p><strong>Категория:</strong>
+                    {% if product.category %}
+                        {{ product.category.name }}
+                    {% else %}
+                        Ювелирные украшения
+                    {% endif %}
+                </p>
+                <p><strong>Наличие:</strong> В наличии</p>
+            </div>
+
+            <div class="product-description">
+                {{ product.description|linebreaks }}
+            </div>
+
+            <button class="buy-btn" onclick="alert('Функция добавления в корзину временно недоступна')">
+                В корзину
+            </button>
+        </div>
+    </div>
+</section>
+
+{% if perms.jewelry_website.change_product or perms.jewelry_website.delete_product %}
+<div class="product-actions">
+    {% if perms.jewelry_website.change_product %}
+        <a href="{% url 'edit_product' product_slug=product.slug %}" class="btn-warning">Редактировать</a>
+    {% endif %}
+    {% if perms.jewelry_website.delete_product %}
+        <button class="btn-danger" onclick="confirmDelete('{{ product.slug }}')">Удалить</button>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function confirmDelete(slug) {
+        if (confirm('Вы уверены, что хотите удалить этот товар? Это действие нельзя отменить.')) {
+            window.location.href = '/delete-product/' + slug + '/';
+        }
+    }
+</script>
+{% endblock %}
+
+
+{% block extra_css %}
+<style>
+    .product-detail {
+            background-color: var(--bg-color, #114834);
+            padding: 60px 20px;
+            min-height: calc(100vh - 300px);
+        }
+
+        .product-detail .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .product-gallery {
+            position: relative;
+        }
+
+        .product-main-image {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-main-image:hover {
+            transform: scale(1.02);
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .product-title {
+            font-size: 32px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-light, #ffffff);
+            margin-bottom: 10px;
+            font-weight: normal;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 36px;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 15px 0;
+        }
+
+        .product-description {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            font-size: 16px;
+            margin: 20px 0;
+        }
+
+        .product-meta {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .product-meta p {
+            margin: 8px 0;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        .product-meta strong {
+            color: #ffffff;
+        }
+
+        .buy-btn {
+            background: transparent;
+            color: var(--text-light, #ffffff);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .buy-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .product-actions {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            padding: 0 20px;
+        }
+
+        .btn-warning {
+            background: transparent;
+            color: var(--text-light, #ffffff);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .btn-warning:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-danger {
+            background: transparent;
+            color: var(--text-light, #ffffff);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .btn-danger:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .breadcrumbs {
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            padding: 0 20px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        .breadcrumbs a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumbs span {
+            margin: 0 10px;
+        }
+
+        @media (max-width: 768px) {
+            .product-detail .container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 25px;
+            }
+
+            .product-title {
+                font-size: 24px;
+            }
+
+            .product-price {
+                font-size: 28px;
+            }
+
+            .buy-btn {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+
+            .product-actions {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-detail .container {
+                padding: 20px;
+            }
+
+            .product-title {
+                font-size: 20px;
+            }
+
+            .product-description {
+                font-size: 14px;
+            }
+
+            .product-price {
+                font-size: 24px;
+            }
+
+            .buy-btn {
+                padding: 10px 25px;
+                font-size: 14px;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-detail .container {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+</style>
+{% endblock %}

@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Авторизация - ishqoole{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-wrapper">
+        <h1>Авторизация</h1>
+
+        <!--{% if messages %}
+            {% for message in messages %}
+                <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}-->>
+
+        <form method="post" class="login-form">
+            {% csrf_token %}
+
+            <input type="hidden" name="next" value="{{ next|default:'/' }}">
+
+            {% if form.non_field_errors %}
+                <div class="form-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for f in form %}
+            <div class="form-group">
+                <label class="form-label" for="{{ f.id_for_label }}">{{ f.label }}:</label>
+                {{ f }}
+                {% if f.errors %}
+                    <div class="form-error">{{ f.errors }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn-login">Войти</button>
+            <div type="submit" class="register-link"> <a href="{% url 'users:password_reset' %}">Забыли пароль?</a> </div>
+        </form>
+        <div class="register-link">Нет аккаунта?  <a href="{% url 'users:register' %}">Зарегистрируйтесь</a></div>
+    </div>
+</div>
+
+<style>
+    .login-container {
+        background: linear-gradient(135deg, var(--bg-color, #114834) 0%, #0a2a1a 100%);
+        min-height: calc(100vh - 200px);
+        padding: 50px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-wrapper {
+        max-width: 450px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        animation: fadeInUp 0.5s ease-out;
+    }
+
+    .login-wrapper h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 32px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--text-light, #ffffff);
+        font-weight: normal;
+        position: relative;
+        padding-bottom: 15px;
+    }
+
+    .login-wrapper h1::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 2px;
+        background: var(--text-light, #ffffff);
+    }
+
+    .login-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-label {
+        font-weight: bold;
+        color: var(--text-light, #ffffff);
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.9;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 12px 15px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        color: var(--text-light, #ffffff);
+        font-size: 16px;
+        font-family: 'Georgia', serif;
+        transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+        outline: none;
+        border-color: rgba(255, 255, 255, 0.5);
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    }
+
+    .form-group input::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .form-error {
+        color: #ff6b6b;
+        font-size: 12px;
+        margin-top: 5px;
+        padding: 5px 10px;
+        background: rgba(255, 107, 107, 0.1);
+        border-radius: 5px;
+    }
+
+    .message {
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .message.success {
+        background: rgba(76, 175, 80, 0.2);
+        border: 1px solid #4caf50;
+        color: #4caf50;
+    }
+
+    .message.error {
+        background: rgba(255, 107, 107, 0.2);
+        border: 1px solid #ff6b6b;
+        color: #ff6b6b;
+    }
+
+    .message.info {
+        background: rgba(33, 150, 243, 0.2);
+        border: 1px solid #2196f3;
+        color: #2196f3;
+    }
+
+    .btn-login {
+        background: rgba(255, 255, 255, 0.15);
+        color: var(--text-light, #ffffff);
+        padding: 14px 30px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: 'Georgia', serif;
+        margin-top: 10px;
+    }
+
+    .btn-login:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-login:active {
+        transform: translateY(0);
+    }
+
+    .register-link {
+        text-align: center;
+        margin-top: 10px;
+        padding-top: 20px;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .register-link a {
+        color: var(--text-light, #ffffff);
+        text-decoration: none;
+        transition: all 0.3s;
+        font-weight: bold;
+    }
+
+    /* Анимация */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+        .login-wrapper {
+            padding: 30px 20px;
+        }
+
+        .login-wrapper h1 {
+            font-size: 24px;
+        }
+
+        .btn-login {
+            padding: 12px 25px;
+            font-size: 14px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .login-wrapper {
+            padding: 25px 15px;
+        }
+
+        .login-wrapper h1 {
+            font-size: 20px;
+        }
+
+        .form-group input {
+            padding: 10px 12px;
+            font-size: 14px;
+        }
+
+        .form-label {
+            font-size: 12px;
+        }
+    }
+</style>
+{% endblock %}

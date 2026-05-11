@@ -1,0 +1,333 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-wrapper">
+        <h1>Профиль пользователя</h1>
+
+        <form method="post" enctype="multipart/form-data" class="profile-form">
+            {% csrf_token %}
+
+            <div class="profile-avatar">
+                {% if user.photo and user.photo.url != '/media/users/default.png' %}
+                    <img src="{{ user.photo.url }}" alt="Аватар" class="avatar-image">
+                {% else %}
+                    <img src="/media/users/default.png" alt="Аватар по умолчанию" class="avatar-image">
+                {% endif %}
+                <div class="avatar-help-text">Загрузите фото профиля</div>
+            </div>
+
+            <div class="form-error">{{ form.non_field_errors }}</div>
+
+            <div class="form-fields">
+                {% for f in form %}
+                <div class="form-group">
+                    <label class="form-label" for="{{ f.id_for_label }}">{{ f.label }}:</label>
+                    {{ f }}
+                    {% if f.errors %}
+                        <div class="form-error">{{ f.errors }}</div>
+                    {% endif %}
+                    {% if f.help_text %}
+                        <div class="help-text">{{ f.help_text }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="btn-save">Сохранить изменения</button>
+                <a href="{% url 'home' %}" class="btn-cancel">Отмена</a>
+            </div>
+        </form>
+
+        <div class="profile-footer">
+            <hr class="profile-divider">
+            <p class="password-change-link">
+                <a href="{% url 'users:password_change' %}" class="btn-password">
+                    Сменить пароль
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .profile-container {
+        background-color: var(--bg-color, #114834);
+        min-height: calc(100vh - 200px);
+        padding: 50px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .profile-wrapper {
+        max-width: 600px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .profile-wrapper h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 32px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--text-light, #ffffff);
+        font-weight: normal;
+    }
+
+    .profile-avatar {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .avatar-image {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #ffffff;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .avatar-placeholder {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        border: 3px solid #ffd700;
+    }
+
+    .avatar-placeholder span {
+        font-size: 60px;
+    }
+
+    .avatar-help-text {
+        margin-top: 10px;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .form-fields {
+        margin-bottom: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #ffffff;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        width: 100%;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        color: var(--text-light, #ffffff);
+        font-size: 16px;
+        transition: all 0.3s;
+        font-family: 'Georgia', serif;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: #ffd700;
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .form-group input[type="file"] {
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .form-group input[type="file"]::-webkit-file-upload-button {
+        background: #ffd700;
+        color: #333;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-right: 10px;
+    }
+
+    .form-error {
+        color: #ff6b6b;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .help-text {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .form-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+        justify-content: center;
+    }
+
+    .btn-save {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: 'Georgia', serif;
+    }
+
+    .btn-save:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+    }
+
+    .btn-cancel {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text-light, #ffffff);
+        padding: 12px 30px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.3s;
+        font-size: 16px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-cancel:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+    }
+
+    /* Футер профиля */
+    .profile-footer {
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .profile-divider {
+        margin: 20px 0;
+        border: none;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    }
+
+    .password-change-link {
+        margin-top: 20px;
+    }
+
+    .btn-password {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-light, #ffffff);
+        padding: 10px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.3s;
+        font-size: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-password:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: #ffd700;
+        transform: translateY(-2px);
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+        .profile-wrapper {
+            padding: 25px;
+        }
+
+        .profile-wrapper h1 {
+            font-size: 24px;
+        }
+
+        .form-buttons {
+            flex-direction: column;
+        }
+
+        .btn-save, .btn-cancel {
+            text-align: center;
+        }
+
+        .avatar-image, .avatar-placeholder {
+            width: 100px;
+            height: 100px;
+        }
+
+        .avatar-placeholder span {
+            font-size: 50px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .profile-wrapper {
+            padding: 20px;
+        }
+
+        .profile-wrapper h1 {
+            font-size: 20px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        .btn-save, .btn-cancel {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .profile-wrapper {
+        animation: fadeInUp 0.5s ease-out;
+    }
+</style>
+{% endblock %}

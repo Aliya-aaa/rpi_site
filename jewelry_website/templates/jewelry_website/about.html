@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}О бренде — ishqoole{% endblock %}
+{% block content %}
+<section class="about-page">
+    <div class="container">
+        <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Отправить</button>
+        </form>
+        <h1>О НАС</h1>
+        <p>тарихты ғорур һәм тыныс йөрөткән кешеләр өсөн.</p>
+        <div class="divider"></div>
+        <p>для тех, кто носит историю с достоинством. негромко.</p>
+        <div class="divider"></div>
+        <p style="margin-top: 20px; font-style: normal;">
+            Мы создаём украшения, вдохновлённые природой, культурой и тишиной настоящего.
+            Каждое изделие — это не просто аксессуар, а продолжение твоей истории.
+            Ручная работа, натуральные материалы, уважение к деталям — вот основа ishqoole.
+        </p>
+    </div>
+    </div>
+</section>
+
+<section class="about">
+    <div class="container">
+
+        <div class="about-content">
+            <div class="about-features-row">
+                <div class="feature-col">
+                    <div class="feature-image"><img src="{% static 'jewelry_website/images/about1.jfif' %}"
+                                                    alt="Авторский дизайн"></div>
+                    <div class="feature-text-box">АВТОРСКИЙ ДИЗАЙН</div>
+                </div>
+                <div class="feature-col">
+                    <div class="feature-image"><img src="{% static 'jewelry_website/images/about2.jfif' %}"
+                                                    alt="Премиальные материалы"></div>
+                    <div class="feature-text-box">ПРЕМИАЛЬНЫЕ МАТЕРИАЛЫ</div>
+                </div>
+                <div class="feature-col">
+                    <div class="feature-image"><img src="{% static 'jewelry_website/images/about3.jfif' %}"
+                                                    alt="Искусство в каждой детали"></div>
+                    <div class="feature-text-box">ИСКУССТВО В КАЖДОЙ ДЕТАЛИ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

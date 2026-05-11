@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Помощник ishqoole{% endblock %}
+
+{% block content %}
+<div class="assistant-container">
+    <div class="assistant-wrapper">
+        <h1>Помощник ishqoole</h1>
+
+        <form method="post" class="assistant-form">
+            {% csrf_token %}
+            <textarea name="question" rows="4" placeholder="Задайте вопрос о наших украшениях... Например: «Какие кольца есть в наличии?» или «Как ухаживать за серебром?»"></textarea>
+            <button type="submit">Спросить →</button>
+        </form>
+
+        {% if answer %}
+        <div class="answer-block">
+            <strong>Ответ:</strong>
+            <p>{{ answer|linebreaksbr }}</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+
+{% block extra_css %}
+<style>
+    .assistant-container {
+        background-color: var(--bg-color, #114834);
+        min-height: calc(100vh - 200px);
+        padding: 50px 20px;
+    }
+
+    .assistant-wrapper {
+        max-width: 800px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(8px);
+        border-radius: 20px;
+        padding: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s;
+    }
+
+    .assistant-wrapper h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 32px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--text-light, #ffffff);
+        font-weight: normal;
+        position: relative;
+        padding-bottom: 15px;
+    }
+
+    .assistant-wrapper h1::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 2px;
+        background: var(--text-light, #ffffff);
+        opacity: 0.5;
+    }
+
+    .assistant-form {
+        margin: 30px 0;
+    }
+
+    .assistant-form textarea {
+        width: 100%;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        color: var(--text-light, #ffffff);
+        font-size: 16px;
+        font-family: 'Georgia', serif;
+        resize: vertical;
+        transition: all 0.3s;
+    }
+
+    .assistant-form textarea:focus {
+        outline: none;
+        border-color: rgba(255, 255, 255, 0.5);
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .assistant-form textarea::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .assistant-form button {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: var(--text-light, #ffffff);
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 15px;
+        font-family: 'Georgia', serif;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .assistant-form button:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .answer-block {
+        margin-top: 30px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 15px;
+        border-left: 3px solid rgba(255, 255, 255, 0.5);
+        animation: fadeIn 0.4s ease;
+    }
+
+    .answer-block strong {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 18px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-light, #ffffff);
+        opacity: 0.9;
+    }
+
+    .answer-block p {
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.6;
+        font-size: 16px;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .assistant-wrapper {
+            padding: 25px;
+        }
+        .assistant-wrapper h1 {
+            font-size: 24px;
+        }
+        .assistant-form button {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .assistant-wrapper {
+            padding: 20px;
+        }
+        .assistant-wrapper h1 {
+            font-size: 20px;
+        }
+        .assistant-form textarea {
+            font-size: 14px;
+            padding: 12px;
+        }
+    }
+</style>
+{% endblock %}

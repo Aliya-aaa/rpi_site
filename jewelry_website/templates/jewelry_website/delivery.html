@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% block title %}Доставка и оплата - ishqoole{% endblock %}
+
+{% block content %}
+<div class="delivery-page">
+    <div class="container">
+        <h1>Доставка и оплата</h1>
+
+        <div class="delivery-section">
+            <h2>Способы доставки</h2>
+            <div class="delivery-grid">
+                {% for option in delivery_options %}
+                <div class="delivery-card">
+                    <h3>{{ option.name }}</h3>
+                    <div class="delivery-price">{{ option.price }}</div>
+                    <div class="delivery-time">⏱ {{ option.time }}</div>
+                    <p>{{ option.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="payment-section">
+            <h2>Способы оплаты</h2>
+            <div class="payment-list">
+                {% for payment in payment_options %}
+                <div class="payment-item">
+                    <span class="payment-icon">✓</span>
+                    <span>{{ payment }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="return-section">
+            <h2>Возврат товара</h2>
+            <p>{{ return_policy }}</p>
+            <div class="return-details">
+                <h3>Условия возврата:</h3>
+                <ul>
+                    <li>Товар должен быть в оригинальной упаковке</li>
+                    <li>Сохранены все фабричные ярлыки</li>
+                    <li>Товар не должен иметь следов носки</li>
+                    <li>При возврате необходимо предъявить чек</li>
+                </ul>
+                <p>Для оформления возврата свяжитесь с нами по телефону или email.</p>
+            </div>
+        </div>
+
+        <div class="faq-section">
+            <h2>Часто задаваемые вопросы</h2>
+            <div class="faq-item">
+                <h3>Как отследить заказ?</h3>
+                <p>После отправки заказа мы пришлем вам трек-номер для отслеживания на email.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Есть ли бесплатная доставка?</h3>
+                <p>Бесплатная доставка доступна при заказе от 5000 рублей.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .delivery-page {
+        padding: 40px 0;
+        background-color: var(--bg-color);
+        min-height: 70vh;
+    }
+
+    .delivery-page h1 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 36px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .delivery-page h2 {
+        text-align: left;
+        font-size: 24px;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #ffd700;
+        display: inline-block;
+    }
+
+    .delivery-section, .payment-section, .return-section, .faq-section {
+        margin-bottom: 50px;
+    }
+
+    .delivery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+
+    .delivery-card {
+        background: rgba(255,255,255,0.05);
+        padding: 25px;
+        border-radius: 10px;
+        transition: transform 0.3s;
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .delivery-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    .delivery-card h3 {
+        color: #ffffff;
+        margin-bottom: 15px;
+        font-size: 20px;
+    }
+
+    .delivery-price {
+        font-size: 24px;
+        font-weight: bold;
+        margin: 10px 0;
+        color: white;
+    }
+
+    .delivery-time {
+        color: #aaa;
+        margin-bottom: 15px;
+    }
+
+    .payment-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .payment-item {
+        background: rgba(255,255,255,0.05);
+        padding: 12px 20px;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .payment-icon {
+        color: #fffff;
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    .return-section {
+        background: rgba(255,215,0,0.05);
+        padding: 25px;
+        border-radius: 10px;
+        border-left: 4px solid #ffffff;
+    }
+
+    .return-details {
+        margin-top: 20px;
+        padding-left: 20px;
+    }
+
+    .return-details ul {
+        margin: 15px 0;
+        padding-left: 20px;
+    }
+
+    .return-details li {
+        margin: 10px 0;
+    }
+
+    .faq-item {
+        margin: 25px 0;
+        padding: 20px;
+        background: rgba(255,255,255,0.03);
+        border-radius: 8px;
+    }
+
+    .faq-item h3 {
+        color: #ffffff;
+        margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+        .delivery-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .payment-list {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}

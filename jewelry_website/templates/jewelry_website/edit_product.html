@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="edit-form-wrapper">
+        <h1>Редактирование товара</h1>
+        <h3>{{ product.name }}</h3>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    <strong>Ошибка!</strong> Пожалуйста, исправьте следующие ошибки:
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small class="form-text text-muted">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div class="form-buttons">
+                <button type="submit" class="btn-primary">Сохранить изменения</button>
+                <a href="{% url 'show_product' product_slug=product.slug %}" class="btn-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .edit-form-wrapper {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 30px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    h1 {
+        color: var(--text-light, #ffffff);
+        margin-bottom: 10px;
+        font-size: 28px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: normal;
+    }
+
+    h3 {
+        color: var(--text-light, #ffffff);
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        font-weight: normal;
+        opacity: 0.8;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: var(--text-light, #ffffff);
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.9;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        color: var(--text-light, #ffffff);
+        font-size: 16px;
+        font-family: 'Georgia', serif;
+        transition: all 0.3s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+        outline: none;
+        border-color: rgba(255, 255, 255, 0.5);
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .alert {
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        background: rgba(255, 107, 107, 0.1);
+        border: 1px solid rgba(255, 107, 107, 0.3);
+        color: #ff6b6b;
+    }
+
+    .error {
+        color: #ff6b6b;
+        font-size: 12px;
+        margin-top: 5px;
+        padding: 5px 10px;
+        background: rgba(255, 107, 107, 0.1);
+        border-radius: 5px;
+    }
+
+    .help-text {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .form-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .btn-primary {
+        background: transparent;
+        color: var(--text-light, #ffffff);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: 'Georgia', serif;
+        flex: 1;
+    }
+
+    .btn-primary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: var(--text-light, #ffffff);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: 'Georgia', serif;
+        flex: 1;
+    }
+
+    .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            padding: 20px 15px;
+        }
+
+        .edit-form-wrapper {
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 24px;
+        }
+
+        h3 {
+            font-size: 18px;
+        }
+
+        .form-buttons {
+            flex-direction: column;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .edit-form-wrapper {
+            padding: 15px;
+        }
+
+        h1 {
+            font-size: 20px;
+        }
+
+        input, textarea, select {
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 10px 20px;
+            font-size: 12px;
+        }
+    }
+</style>
+{% endblock %}

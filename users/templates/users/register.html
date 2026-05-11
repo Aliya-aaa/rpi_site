@@ -1,0 +1,283 @@
+{# register.html #}
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Регистрация - ishqoole{% endblock %}
+
+{% block content %}
+<div class="register-container">
+    <div class="register-wrapper">
+        <h1>Регистрация</h1>
+        <form method="post" class="register-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}" class="form-label">
+                    {{ field.label }}
+                    {% if field.field.required %}
+                        <span class="required-star">*</span>
+                    {% endif %}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <div class="help-text">{{ field.help_text }}</div>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div class="form-error">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="btn-register">Зарегистрироваться</button>
+        </form>
+
+        <div class="login-link">
+            Уже есть аккаунт? <a href="{% url 'users:login' %}">Войдите</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .register-container {
+        background: linear-gradient(135deg, var(--bg-color, #114834) 0%, #0a2a1a 100%);
+        min-height: calc(100vh - 200px);
+        padding: 50px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .register-wrapper {
+        max-width: 550px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        animation: fadeInUp 0.5s ease-out;
+    }
+
+    .register-wrapper h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 32px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--text-light, #ffffff);
+        font-weight: normal;
+        position: relative;
+        padding-bottom: 15px;
+    }
+
+    .register-wrapper h1::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 2px;
+        background: #ffffff;
+    }
+
+    .register-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-label {
+        font-weight: bold;
+        color: #ffffff;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .required-star {
+        color: #ff6b6b;
+        font-size: 16px;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 12px 15px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        color: var(--text-light, #ffffff);
+        font-size: 16px;
+        font-family: 'Georgia', serif;
+        transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+        outline: none;
+        border-color: #ffffff;
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+    }
+
+    .form-group input::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .form-group input.error {
+        border-color: #ff6b6b;
+        background: rgba(255, 107, 107, 0.1);
+    }
+
+    .help-text {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 5px;
+    }
+
+    .form-error {
+        color: #ff6b6b;
+        font-size: 12px;
+        margin-top: 5px;
+        padding: 5px 10px;
+        background: rgba(255, 107, 107, 0.1);
+        border-radius: 5px;
+    }
+
+    .message {
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .message.success {
+        background: rgba(76, 175, 80, 0.2);
+        border: 1px solid #4caf50;
+        color: #4caf50;
+    }
+
+    .message.error {
+        background: rgba(255, 107, 107, 0.2);
+        border: 1px solid #ff6b6b;
+        color: #ff6b6b;
+    }
+
+    .message.info {
+        background: rgba(33, 150, 243, 0.2);
+        border: 1px solid #2196f3;
+        color: #2196f3;
+    }
+
+    .btn-register {
+        background: linear-gradient(135deg, var(--bg-color, #114834) 0%, #0a2a1a 100%);;
+        color: #ffffff;
+        padding: 14px 30px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: 'Georgia', serif;
+        margin-top: 10px;
+    }
+
+    .btn-register:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+    }
+
+    .btn-register:active {
+        transform: translateY(0);
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 14px;
+        color: #ffffff;
+    }
+
+    .login-link a {
+        color: #ffffff;
+        text-decoration: none;
+        transition: all 0.3s;
+        font-weight: bold;
+    }
+
+    .login-link a:hover {
+        text-decoration: underline;
+        color: #ffed4e;
+    }
+
+    /* Анимация */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+        .register-wrapper {
+            padding: 30px 20px;
+        }
+
+        .register-wrapper h1 {
+            font-size: 24px;
+        }
+
+        .btn-register {
+            padding: 12px 25px;
+            font-size: 14px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .register-wrapper {
+            padding: 25px 15px;
+        }
+
+        .register-wrapper h1 {
+            font-size: 20px;
+        }
+
+        .form-group input {
+            padding: 10px 12px;
+            font-size: 14px;
+        }
+
+        .form-label {
+            font-size: 12px;
+        }
+    }
+</style>
+{% endblock %}

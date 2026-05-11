@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Каталог — ishqoole{% endblock %}
+
+{% block content %}
+<section class="search-section">
+    <div class="container">
+        <form class="search-form">
+            <input type="text" placeholder="поиск">
+            <button type="submit">→</button>
+        </form>
+    </div>
+</section>
+<hr>
+
+<section class="bestsellers">
+    <div class="container">
+        <h2>БЕСТСЕЛЛЕРЫ</h2>
+        <div class="products-grid">
+            <div class="product-card"><div class="product-image"><img src="{% static 'jewelry_website/images/best1.jpg' %}" alt="Серёжки"></div><div class="product-info"><div class="card-price">990 ₽</div><button class="buy-btn">В КОРЗИНУ</button></div></div>
+            <div class="product-card"><div class="product-image"><img src="{% static 'jewelry_website/images/best2.jpg' %}" alt="Кольцо"></div><div class="product-info"><div class="card-price">1490 ₽</div><button class="buy-btn">В КОРЗИНУ</button></div></div>
+            <div class="product-card"><div class="product-image"><img src="{% static 'jewelry_website/images/best3.jpg' %}" alt="Подвеска"></div><div class="product-info"><div class="card-price">3490 ₽</div><button class="buy-btn">В КОРЗИНУ</button></div></div>
+            <div class="product-card"><div class="product-image"><img src="{% static 'jewelry_website/images/best4.jpg' %}" alt="Кольцо"></div><div class="product-info"><div class="card-price">1990 ₽</div><button class="buy-btn">В КОРЗИНУ</button></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="new-arrivals">
+    <div class="container">
+        <h2>НОВИНКИ</h2>
+        <div class="carousel-controls">
+            <button class="arrow left">&lt;</button>
+            <button class="arrow right">&gt;</button>
+        </div>
+        <div class="products-grid new-products">
+            {% for i in "xxxxxxxxxxxx" %}
+            <div class="product-card">
+                <div class="product-image"><img src="{% static 'jewelry_website/images/best4.jpg' %}" alt="Кольцо"></div>
+                <div class="product-info"><div class="card-price">1990 ₽</div><button class="buy-btn">В КОРЗИНУ</button></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

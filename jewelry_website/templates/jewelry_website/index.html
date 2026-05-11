@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Главная — ishqoole{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-image-left"><img src="{% static 'jewelry_website/images/hero1.jpg' %}" alt="Рука с кольцом"></div>
+            <div class="hero-text">
+                <h1>УКРАШЕНИЯ ДЛЯ ТЕХ,<br>КТО ЦЕНИТ СТИЛЬ И КАЧЕСТВО</h1>
+                <a href="{% url 'products' %}" class="btn">ПЕРЕЙТИ В КАТАЛОГ</a>
+            </div>
+            <div class="hero-image-right"><img src="{% static 'jewelry_website/images/hero2.jpg' %}" alt="Подвеска"></div>
+        </div>
+    </div>
+</section>
+<hr>
+<section class="bestsellers">
+    <div class="container">
+        <h2>БЕСТСЕЛЛЕРЫ</h2>
+        <div class="products-grid">
+            <div class="product-card"><div class="product-image"><img src="{% static 'jewelry_website/images/best1.jpg' %}" alt="Серёжки"></div><div class="product-info"><div class="card-price">990 ₽</div><button class="buy-btn">В КОРЗИНУ</button></div></div>
+            <div class="product-card"><div class="product-image"><img src="{% static 'jewelry_website/images/best2.jpg' %}" alt="Кольцо"></div><div class="product-info"><div class="card-price">1490 ₽</div><button class="buy-btn">В КОРЗИНУ</button></div></div>
+            <div class="product-card"><div class="product-image"><img src="{% static 'jewelry_website/images/best3.jpg' %}" alt="Подвеска"></div><div class="product-info"><div class="card-price">3490 ₽</div><button class="buy-btn">В КОРЗИНУ</button></div></div>
+            <div class="product-card"><div class="product-image"><img src="{% static 'jewelry_website/images/best4.jpg' %}" alt="Кольцо"></div><div class="product-info"><div class="card-price">1990 ₽</div><button class="buy-btn">В КОРЗИНУ</button></div></div>
+        </div>
+    </div>
+</section>
+<hr>
+<section class="about">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>О НАС</h2>
+                <p><em>тарихты ғорур һәм тыныс йөрөткән кешеләр өсөн.</em></p>
+                <hr>
+                <p><em>для тех, кто носит историю с достоинством. негромко</em></p>
+            </div>
+            <div class="about-features-row">
+                <div class="feature-col"><div class="feature-image"><img src="{% static 'jewelry_website/images/about1.jfif' %}" alt="Авторский дизайн"></div><div class="feature-text-box">АВТОРСКИЙ ДИЗАЙН</div></div>
+                <div class="feature-col"><div class="feature-image"><img src="{% static 'jewelry_website/images/about2.jfif' %}" alt="Премиальные материалы"></div><div class="feature-text-box">ПРЕМИАЛЬНЫЕ МАТЕРИАЛЫ</div></div>
+                <div class="feature-col"><div class="feature-image"><img src="{% static 'jewelry_website/images/about3.jfif' %}" alt="Искусство в каждой детали"></div><div class="feature-text-box">ИСКУССТВО В КАЖДОЙ ДЕТАЛИ</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+<hr>
+<section class="new-arrivals">
+    <div class="container">
+        <h2>НОВИНКИ</h2>
+        <div class="products-slider">
+            <div class="product-card"><img src="{% static 'jewelry_website/images/new1.jpg' %}" alt="Кольцо"></div>
+            <div class="product-card"><img src="{% static 'jewelry_website/images/new2.jpg' %}" alt="Серьги"></div>
+            <div class="product-card"><img src="{% static 'jewelry_website/images/new3.jpg' %}" alt="Серьги"></div>
+            <div class="product-card"><img src="{% static 'jewelry_website/images/new4.jpg' %}" alt="Подвеска"></div>
+        </div>
+        <div class="slider-controls"><button class="slider-arrow left">‹</button><button class="slider-arrow right">›</button></div>
+    </div>
+</section>
+<hr>
+<section class="perfect-gift">
+    <div class="container">
+        <div class="gift-content">
+            <div class="gift-image"><img src="{% static 'jewelry_website/images/box1.jpg' %}" alt="Идеальный подарок"></div>
+            <div class="gift-options">
+                <h2>ИДЕАЛЬНЫЙ ПОДАРОК</h2>
+                <div class="option-block"><a href="products.html" class="option-btn">СЕРТИФИКАТЫ</a></div>
+                <div class="option-block"><a href="products.html" class="option-btn">ПОДАРОЧНЫЕ УПАКОВКИ</a></div>
+            </div>
+        </div>
+    </div>
+</section>
+<hr>
+<section class="subscribe">
+    <div class="container">
+        <div class="subscribe-content">
+            <div class="subscribe-image"><img src="{% static 'jewelry_website/images/em1.jpg' %}" alt="Подвеска" width="380" height="485"></div>
+            <div class="subscribe-form">
+                <h2>БУДЬТЕ ПЕРВЫМИ, КТО УЗНАЕТ О НОВИНКАХ</h2>
+                <form><input type="email" placeholder="email" required><button type="submit">→</button></form>
+            </div>
+        </div>
+        <div class="elegance-section">
+            <div class="elegance-text"><p>НАСТОЯЩАЯ ЭЛЕГАНТНОСТЬ ПРОЯВЛЯЕТСЯ В ДЕТАЛЯХ</p><a href="products.html" class="btn">ПЕРЕЙТИ В КАТАЛОГ</a></div>
+            <div class="elegance-image"><img src="{% static 'jewelry_website/images/em2.jpg' %}" alt="Кольца"></div>
+        </div>
+    </div>
+</section>
+{% endblock %}
